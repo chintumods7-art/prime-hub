@@ -123,6 +123,14 @@ button{cursor:pointer}
 .account-email{word-break:break-all;text-align:right;font-size:12px;max-width:60%}
 button:focus-visible,input:focus-visible{outline:2px solid #c8102e;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.auth-view.on,.spin{animation:none}}
+.auth-google{width:100%;height:50px;border:1px solid #747775;border-radius:12px;background:#fff;color:#1f1f1f;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px}
+.dark .auth-google{background:#131314;color:#e3e3e3;border-color:#8e918f}
+.auth-google:disabled{opacity:.6;cursor:default}
+.auth-google svg{width:18px;height:18px;flex:0 0 18px}
+.auth-google .spin{color:currentColor}
+.auth-or{display:flex;align-items:center;gap:12px;font-size:11px;color:var(--muted);margin:18px 0}
+.auth-or:before,.auth-or:after{content:"";flex:1;height:1px;background:var(--line)}
+.auth-note{font-size:12px;line-height:1.5;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:0 0 18px;background:var(--surface)}
 </style>
 </head>
 <body>
@@ -130,6 +138,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #c8102e;outline-offse
 <div class="wrap">
  <div class="auth-brand"><span class="brand-icon">P</span><span>PRIME<span class="brand-hub">HUB</span></span></div>
  <div class="auth-msg" id="authMsg" role="status"></div>
+ <div class="auth-note hidden" id="webviewNote">Google sign-in does not work inside this app's built-in browser. Open PRIME HUB in Chrome to use it.<br><a class="auth-link" href="intent://chintumods7-art.github.io/prime-hub/#Intent;scheme=https;package=com.android.chrome;end">Open in Chrome</a><br>or open https://chintumods7-art.github.io/prime-hub/ yourself.</div>
 
  <div class="auth-view on" data-view="loading">
   <div class="auth-loading"><span class="spin"></span><span id="loadingText">Checking your session…</span></div>
@@ -140,7 +149,8 @@ button:focus-visible,input:focus-visible{outline:2px solid #c8102e;outline-offse
   <div class="auth-accent"></div>
   <h1 class="auth-title">Sign in</h1>
   <p class="auth-sub">Sign in to open your PRIME HUB toolbox.</p>
-  <form id="loginForm" novalidate>
+  <button class="auth-google" id="googleLogin" type="button"><span class="spin"></span><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.91c1.7-1.57 2.69-3.88 2.69-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.91-2.26c-.8.54-1.83.86-3.05.86-2.35 0-4.34-1.58-5.05-3.71H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.95 10.71A5.41 5.41 0 0 1 3.66 9c0-.6.1-1.17.29-1.71V4.96H.96A9 9 0 0 0 0 9c0 1.45.35 2.82.96 4.04l2.99-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.96l2.99 2.33C4.66 5.16 6.65 3.58 9 3.58z"/></svg><span class="btn-text">Continue with Google</span></button><div class="auth-or">or</div>
+<form id="loginForm" novalidate>
    <div class="auth-field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="email" autocapitalize="none"><div class="field-error"></div></div>
    <div class="auth-field"><label for="loginPass">Password</label><div class="auth-input"><input id="loginPass" class="has-toggle" type="password" autocomplete="current-password"><button class="auth-toggle" type="button" data-toggle="loginPass" aria-label="Show password">Show</button></div><div class="field-error"></div></div>
    <label class="auth-check"><input id="rememberMe" type="checkbox" checked> Keep me signed in on this device</label>
@@ -153,7 +163,8 @@ button:focus-visible,input:focus-visible{outline:2px solid #c8102e;outline-offse
   <div class="auth-accent"></div>
   <h1 class="auth-title">Create account</h1>
   <p class="auth-sub">Create an account to open PRIME HUB.</p>
-  <form id="signupForm" novalidate>
+  <button class="auth-google" id="googleSignup" type="button"><span class="spin"></span><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.91c1.7-1.57 2.69-3.88 2.69-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.91-2.26c-.8.54-1.83.86-3.05.86-2.35 0-4.34-1.58-5.05-3.71H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.95 10.71A5.41 5.41 0 0 1 3.66 9c0-.6.1-1.17.29-1.71V4.96H.96A9 9 0 0 0 0 9c0 1.45.35 2.82.96 4.04l2.99-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.96l2.99 2.33C4.66 5.16 6.65 3.58 9 3.58z"/></svg><span class="btn-text">Continue with Google</span></button><div class="auth-or">or</div>
+<form id="signupForm" novalidate>
    <div class="auth-field"><label for="signupName">Full name</label><input id="signupName" type="text" autocomplete="name"><div class="field-error"></div></div>
    <div class="auth-field"><label for="signupEmail">Email address</label><input id="signupEmail" type="email" autocomplete="email" autocapitalize="none"><div class="field-error"></div></div>
    <div class="auth-field"><label for="signupPass">Password</label><div class="auth-input"><input id="signupPass" class="has-toggle" type="password" autocomplete="new-password"><button class="auth-toggle" type="button" data-toggle="signupPass" aria-label="Show password">Show</button></div><p class="field-hint">At least 8 characters.</p><div class="field-error"></div></div>
@@ -479,12 +490,17 @@ var ERRORS={
  "auth/user-disabled":"This account has been disabled. Contact PRIME HUB support.",
  "auth/too-many-requests":"Too many attempts. Wait a few minutes, then try again.",
  "auth/network-request-failed":"No connection. Check your internet and try again.",
- "auth/operation-not-allowed":"Email sign-in is not turned on for this Firebase project.",
+ "auth/operation-not-allowed":"This sign-in method is not turned on for this Firebase project.",
+ "auth/popup-blocked":"Your browser blocked the Google sign-in window. Allow pop-ups for this site, then try again.",
+ "auth/missing-initial-state":"Sign-in was blocked by your browser's privacy settings. Allow cookies for this site, or try Chrome.",
+ "auth/web-storage-unsupported":"This browser is blocking the storage sign-in needs. Try Chrome.",
+ "auth/account-exists-with-different-credential":"This email already has an account. Sign in with your password to link Google.",
+ "auth/credential-already-in-use":"This Google account is already linked to another PRIME HUB account.",
  "auth/unauthorized-domain":"This website is not in the Firebase authorized domains list.",
  "auth/requires-recent-login":"Please sign in again to continue.",
  "auth/invalid-api-key":"Sign-in is not set up correctly for this app."
 };
-var auth=null,routed=false,cooldownTimer=null;
+var auth=null,routed=false,cooldownTimer=null,pendingCred=null,pendingEmail="";
 var gate=document.getElementById("authGate"),appRoot=document.getElementById("appRoot");
 function $(id){return document.getElementById(id);}
 function notice(text,kind){var m=$("authMsg");m.textContent=text;m.className="auth-msg show "+(kind||"error");}
@@ -492,7 +508,7 @@ function clearNotice(){$("authMsg").className="auth-msg";$("authMsg").textConten
 function errorText(err){var c=(err&&err.code)||"";if(ERRORS[c])return ERRORS[c];if(c.indexOf("api-key")>=0||c.indexOf("referer")>=0)return ERRORS["auth/invalid-api-key"];return "Something went wrong. Please try again.";}
 function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
 function check(id,msg){var input=$(id),n=input.parentNode;while(n&&!/(^|\s)auth-field(\s|$)/.test(n.className||""))n=n.parentNode;n.querySelector(".field-error").textContent=msg;n.className=msg?"auth-field bad":"auth-field";input.setAttribute("aria-invalid",msg?"true":"false");return !msg;}
-function busy(btn,on){var t=btn.querySelector(".btn-text");if(!btn.getAttribute("data-label"))btn.setAttribute("data-label",t.textContent);btn.disabled=on;btn.className=on?"auth-primary busy":"auth-primary";t.textContent=on?"Please wait…":btn.getAttribute("data-label");}
+function busy(btn,on){var t=btn.querySelector(".btn-text"),base=btn.className.replace(/ ?busy/g,"");if(!btn.getAttribute("data-label"))btn.setAttribute("data-label",t.textContent);btn.disabled=on;btn.className=on?base+" busy":base;t.textContent=on?"Please wait…":btn.getAttribute("data-label");}
 function showView(name){var v=gate.querySelectorAll(".auth-view"),i;for(i=0;i<v.length;i++)v[i].className="auth-view"+(v[i].getAttribute("data-view")===name?" on":"");}
 function goView(name){showView(name);clearNotice();}
 function clearPasswords(){$("loginPass").value="";$("signupPass").value="";$("signupConfirm").value="";}
@@ -526,10 +542,12 @@ function fatal(){
 }
 function init(){
  try{
+  if(isEmbeddedWebView())$("webviewNote").className="auth-note";
   if(!window.firebase||!firebase.auth){fatal();return;}
   if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
   try{if(firebase.analytics)firebase.analytics();}catch(e){}
   auth=firebase.auth();
+  auth.getRedirectResult().catch(function(err){if(err&&err.code)notice(errorText(err));});
   auth.onAuthStateChanged(route,fatal);
  }catch(e){fatal();}
 }
@@ -544,7 +562,7 @@ $("loginForm").onsubmit=function(e){
  var btn=$("loginBtn");busy(btn,true);clearNotice();
  var mode=$("rememberMe").checked?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION;
  auth.setPersistence(mode).catch(function(){}).then(function(){return auth.signInWithEmailAndPassword(email,pass);})
-  .then(function(){busy(btn,false);})
+  .then(function(){busy(btn,false);if(pendingCred&&auth.currentUser){var pc=pendingCred;pendingCred=null;return auth.currentUser.linkWithCredential(pc).catch(function(){});}})
   .catch(function(err){busy(btn,false);notice(errorText(err));});
  return false;
 };
@@ -609,6 +627,32 @@ for(i=0;i<tog.length;i++)tog[i].onclick=toggleFn(tog[i]);
 for(i=0;i<goes.length;i++)goes[i].onclick=goFn(goes[i]);
 
 setTimeout(function(){if(!routed)$("loadingText").textContent="This is taking longer than usual. Check your internet connection.";},10000);
+var googleProv=null;
+function googleProvider(){if(!googleProv){googleProv=new firebase.auth.GoogleAuthProvider();googleProv.setCustomParameters({prompt:"select_account"});}return googleProv;}
+function isEmbeddedWebView(){return /; wv\)/.test(navigator.userAgent||"");}
+function googleSignIn(btn){
+ if(!auth)return;
+ if(isEmbeddedWebView()){$("webviewNote").className="auth-note";notice("Google sign-in is blocked in this in-app browser. Open PRIME HUB in Chrome to continue.");return;}
+ busy(btn,true);clearNotice();
+ var p;
+ try{p=auth.signInWithPopup(googleProvider());}catch(err){p=Promise.reject(err);}
+ p.then(function(){busy(btn,false);}).catch(function(err){busy(btn,false);googleFailed(err);});
+}
+function googleFailed(err){
+ var c=(err&&err.code)||"";
+ if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request")return;
+ if(c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment"){auth.signInWithRedirect(googleProvider()).catch(function(e){notice(errorText(e));});return;}
+ if(c==="auth/account-exists-with-different-credential"){
+  pendingCred=err.credential||null;pendingEmail=err.email||"";
+  goView("login");$("loginEmail").value=pendingEmail;
+  notice("This email already has a PRIME HUB password account. Enter your password once to link Google to it.");
+  return;
+ }
+ notice(errorText(err));
+}
+$("googleLogin").onclick=function(){googleSignIn(this);};
+$("googleSignup").onclick=function(){googleSignIn(this);};
+$("rememberMe").onchange=function(){if(auth)auth.setPersistence(this.checked?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION).catch(function(){});};
 init();
 })();
 </script>
